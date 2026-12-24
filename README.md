@@ -47,8 +47,9 @@ import { readSkeletonJson } from 'shute-technologies.skeletal-core/interop.js';
 import { Pose } from 'shute-technologies.skeletal-core/pose.js';
 ```
 
-The `exports` map names the seven files with typings. A bundler may also take any shipped file by its path (Web Engine 2D's
-build lists all sixteen, to measure their share of its files). Rigby2D's own documentation is upstream:
+The `exports` map names the seven files with typings, and only those can be imported by name. The other nine are internal: the
+seven import them by relative path, and a build reaches them only by their file path under `node_modules` (Web Engine 2D's build
+lists all sixteen that way, to measure their share of its files). Rigby2D's own documentation is upstream:
 [docs/runtimes.md](https://github.com/jaisurya-dev-art/rigby2d/blob/5ff59363a6d85ee125d3dd7f94b84fcc2280ad45/docs/runtimes.md).
 
 ## How it is kept unmodified

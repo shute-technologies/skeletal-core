@@ -4,8 +4,8 @@
  *   1. Every .js file the package ships is byte-identical to the same file in Rigby2D's `src/core/` at the commit that
  *      package.json's `upstream` names, fetched by that commit (a tag can move; a commit cannot).
  *   2. LICENSE-MIT and LICENSE-APACHE are byte-identical to the upstream repository's at that commit.
- *   3. The package ships exactly the .js files at its root, and every relative import of a shipped file is shipped (the
- *      import closure is whole).
+ *   3. The package ships exactly the .js files at its root, and every relative import of a shipped file, typings included, is
+ *      shipped (the import closure is whole).
  *   4. Every `exports` target is a shipped file, and every exported .js file has its .d.ts shipped.
  *   5. `npm pack --dry-run` packs exactly `files`, package.json and README.md.
  *
@@ -79,7 +79,8 @@ export async function checkPackage(dir, { fetchUpstream, pack = true }) {
   for (const file of rootJs) { if (!shipped.has(file)) { problems.push(`${file} is at the package's root but not in package.json's files`); } }
   for (const file of shippedJs) { if (!rootJs.includes(file)) { problems.push(`${file} is in package.json's files but not at the package's root`); } }
   for (const file of files) { if (!existsSync(join(dir, file))) { problems.push(`${file} is in package.json's files but does not exist`); } }
-  for (const file of shippedJs.filter((name) => rootJs.includes(name))) {
+  const shippedTypings = files.filter((file) => file.endsWith('.d.ts') && existsSync(join(dir, file)));
+  for (const file of [...shippedJs.filter((name) => rootJs.includes(name)), ...shippedTypings]) {
     for (const specifier of relativeImports(readFileSync(join(dir, file), 'utf8'))) {
       const target = specifier.replace(/^\.\//, '');
       if (target.includes('/') || !shipped.has(target)) {

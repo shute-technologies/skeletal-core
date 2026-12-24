@@ -64,6 +64,12 @@ describe('check-upstream', () => {
     assert.ok(problems.every((problem) => / imports \.\/math\.js, which the package does not ship/.test(problem)), problems.join('\n'));
   });
 
+  it('names an import of the typings that the package does not ship', async () => {
+    writeFileSync(join(dir, 'extra.d.ts'), "import type { X } from './nothere.js';\nexport type Y = X;\n");
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ ...manifest, files: [...manifest.files, 'extra.d.ts'] }));
+    assert.deepEqual(await check(), ['extra.d.ts imports ./nothere.js, which the package does not ship: the import closure is not whole']);
+  });
+
   it('names an upstream file it cannot fetch', async () => {
     const problems = await checkPackage(dir, { fetchUpstream: async () => { throw new Error('offline'); }, pack: false });
     assert.equal(problems.length, manifest.files.filter((file) => file.endsWith('.js')).length + 2);
