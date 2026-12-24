@@ -1,0 +1,65 @@
+{
+  "name": "shute-technologies.skeletal-core",
+  "version": "0.6.2",
+  "description": "Rigby2D's JavaScript core (v0.6.2, src/core/), unmodified, with hand-written TypeScript typings: an unofficial redistribution by Shute Technologies under MIT OR Apache-2.0, not endorsed by or affiliated with the Rigby2D project.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "author": "Shute Technologies",
+  "homepage": "https://github.com/shute-technologies/skeletal-core#readme",
+  "bugs": "https://github.com/shute-technologies/skeletal-core/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shute-technologies/skeletal-core.git"
+  },
+  "upstream": {
+    "repository": "https://github.com/jaisurya-dev-art/rigby2d",
+    "tag": "v0.6.2",
+    "commit": "5ff59363a6d85ee125d3dd7f94b84fcc2280ad45",
+    "path": "src/core/"
+  },
+  "keywords": [
+    "skeletal-animation",
+    "2d",
+    "animation"
+  ],
+  "exports": {
+    "./animation.js": "./animation.js",
+    "./atlas.js": "./atlas.js",
+    "./draw.js": "./draw.js",
+    "./interop.js": "./interop.js",
+    "./model.js": "./model.js",
+    "./pose.js": "./pose.js",
+    "./state.js": "./state.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "animation.js",
+    "atlas.js",
+    "clipping.js",
+    "constraintdata.js",
+    "constraints.js",
+    "curve.js",
+    "draw.js",
+    "filmfx.js",
+    "interop.js",
+    "math.js",
+    "model.js",
+    "pose.js",
+    "poses.js",
+    "scene.js",
+    "sequence.js",
+    "state.js",
+    "animation.d.ts",
+    "atlas.d.ts",
+    "draw.d.ts",
+    "interop.d.ts",
+    "model.d.ts",
+    "pose.d.ts",
+    "state.d.ts",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "scripts": {
+    "test": "node --test scripts/check-upstream.test.mjs && node scripts/check-upstream.mjs"
+  }
+}

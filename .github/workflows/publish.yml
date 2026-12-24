@@ -1,0 +1,43 @@
+name: "Publish to NPM"
+
+# Every push and pull request tests: each .js file byte-identical to Rigby2D's src/core/ at the commit package.json names,
+# both licences too, and the package packs exactly its files (scripts/check-upstream.mjs). A push to master also publishes,
+# when the version in package.json is not on npm yet: bump the version in the commit to release.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  # npm trusted publishing (OIDC). With a trusted publisher configured on npmjs.com no token is
+  # needed; without one, npm falls back to the NPM_AUTH_TOKEN secret.
+  id-token: write
+
+jobs:
+  release:
+    name: Test and publish to NPM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          # Node 24 ships npm 11.5+, the first npm that can publish through a trusted publisher.
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # No install step: the package has no dependencies.
+      - name: Test (byte-identical to upstream, closure, packed files)
+        run: npm test
+      - name: Publish to NPM
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on npm; nothing to publish."
+          else
+            npm publish --access public
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
